@@ -36,7 +36,7 @@ update_apt() {
 
 install_packages() {
     update_apt
-    as_root apt-get install -y "$@"
+    as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"
 }
 
 docker_installed() {
