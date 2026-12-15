@@ -49,7 +49,7 @@ helm upgrade --install django charts/django-app -n lesson-7 \
 host="$(kubectl -n lesson-7 get svc django -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')"
 helm upgrade django charts/django-app -n lesson-7 --reuse-values \
   --set-string "config.DJANGO_ALLOWED_HOSTS=localhost\,127.0.0.1\,$host" --wait --wait-for-jobs
-curl "http://$host/"
+curl -fS --connect-timeout 5 --retry 90 --retry-all-errors --retry-delay 4 "http://$host/"
 kubectl -n lesson-7 get pods,svc,hpa
 ```
 
