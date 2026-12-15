@@ -12,3 +12,8 @@ variable "operator_cidr" {
   description = "Public IPv4 /32 of the operator."
   type        = string
 }
+
+variable "ecr_repository_arn" {
+  description = "Only ECR repository the Jenkins build agent can push to."
+  type        = string
+}

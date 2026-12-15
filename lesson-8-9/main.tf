@@ -14,7 +14,7 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project   = "lesson-7"
+      Project   = "lesson-8-9"
       ManagedBy = "Terraform"
     }
   }
@@ -32,7 +32,8 @@ data "terraform_remote_state" "foundation" {
 
 module "eks" {
   source             = "./modules/eks"
-  cluster_name       = "lesson-7"
+  cluster_name       = "lesson-8-9"
   private_subnet_ids = data.terraform_remote_state.foundation.outputs.private_subnet_ids
   operator_cidr      = var.operator_cidr
+  ecr_repository_arn = data.terraform_remote_state.foundation.outputs.ecr_repository_arn
 }

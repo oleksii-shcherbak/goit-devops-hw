@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gitops-apps
+description: Argo CD registration for Container Notes
+type: application
+version: 0.1.0

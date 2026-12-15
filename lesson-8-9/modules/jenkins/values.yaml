@@ -1,0 +1,34 @@
+controller:
+  serviceType: ClusterIP
+  numExecutors: 0
+  additionalPlugins:
+    - job-dsl:3759.v91c1108cc4dd
+  resources:
+    requests:
+      cpu: 250m
+      memory: 768Mi
+    limits:
+      memory: 2Gi
+  JCasC:
+    configScripts:
+      lesson-job: |
+        jobs:
+          - script: |
+              pipelineJob('django-ci') {
+                definition {
+                  cpsScm {
+                    scm {
+                      git {
+                        remote { url('${source_repo_url}') }
+                        branch('*/lesson-8-9')
+                      }
+                    }
+                    scriptPath('lesson-8-9/Jenkinsfile')
+                    lightweight(true)
+                  }
+                }
+              }
+
+persistence:
+  storageClass: "${storage_class}"
+  size: 8Gi
