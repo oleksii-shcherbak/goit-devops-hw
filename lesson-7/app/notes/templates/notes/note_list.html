@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Container Notes</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f7f6f1;
+        --surface: #fff;
+        --ink: #1d2723;
+        --accent: #165440;
+        --border: #697670;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 40rem;
+        margin: clamp(2rem, 8vw, 5rem) auto;
+        padding: 0 1.25rem;
+      }
+
+      h1 {
+        margin: 0 0 1.5rem;
+        font:
+          700 clamp(2.5rem, 9vw, 4rem) / 1.1 Georgia,
+          serif;
+      }
+
+      form {
+        display: grid;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        background: var(--surface);
+      }
+
+      label {
+        font-weight: 650;
+      }
+
+      textarea,
+      button {
+        font: inherit;
+        border-radius: 0.35rem;
+      }
+
+      textarea {
+        padding: 0.65rem;
+        border: 1px solid var(--border);
+        resize: vertical;
+      }
+
+      button {
+        justify-self: start;
+        padding: 0.6rem 1rem;
+        border: 0;
+        background: var(--accent);
+        color: var(--surface);
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .notes {
+        display: grid;
+        gap: 0.75rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .notes li {
+        padding: 0.75rem 1rem;
+        border-inline-start: 0.25rem solid var(--accent);
+        background: var(--surface);
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .errorlist {
+        margin: 0;
+        color: #962626;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Container Notes</h1>
+      <form method="post">
+        {% csrf_token %} {{ form.text.label_tag }} {{ form.text }} {{
+        form.text.errors }}
+        <button type="submit">Save note</button>
+      </form>
+
+      <section aria-labelledby="saved-notes">
+        <h2 id="saved-notes">Saved notes</h2>
+        {% if notes %}
+        <ul class="notes">
+          {% for note in notes %}
+          <li>{{ note.text }}</li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>No notes yet.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

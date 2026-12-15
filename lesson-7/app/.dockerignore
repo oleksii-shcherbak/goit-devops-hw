@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!manage.py
+!container_notes/
+!container_notes/**
+!notes/
+!notes/**
+**/__pycache__/
+**/*.py[cod]
