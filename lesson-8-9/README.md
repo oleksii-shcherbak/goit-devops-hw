@@ -27,8 +27,8 @@ terraform -chdir=platform apply
 ```
 
 Add a write-enabled SSH deploy key to the GitOps repository. Install its private
-key and GitHub's verified host key as a Kubernetes Secret. Keep both keys and
-Terraform state local or in the configured state backend as appropriate.
+key and GitHub's verified host key as a Kubernetes Secret. Keep the private
+key out of Git and Terraform state.
 
 ```sh
 key_dir="$(mktemp -d)"
@@ -50,7 +50,8 @@ kubectl -n jenkins port-forward svc/jenkins 8080:8080
 ```
 
 Open [Jenkins](http://localhost:8080), sign in using the `jenkins` Secret in
-namespace `jenkins`, and run `django-ci` once to register SCM polling. Check
+namespace `jenkins` (keys `jenkins-admin-user` and `jenkins-admin-password`).
+Run `django-ci` once to register SCM polling. Check
 that a subsequent source commit produces an ECR tag and updates GitOps `main`.
 
 ```sh
