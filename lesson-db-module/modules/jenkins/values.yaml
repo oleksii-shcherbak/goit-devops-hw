@@ -20,10 +20,10 @@ controller:
                     scm {
                       git {
                         remote { url('${source_repo_url}') }
-                        branch('*/lesson-8-9')
+                        branch('*/lesson-db-module')
                       }
                     }
-                    scriptPath('lesson-8-9/Jenkinsfile')
+                    scriptPath('lesson-db-module/Jenkinsfile')
                     lightweight(true)
                   }
                 }

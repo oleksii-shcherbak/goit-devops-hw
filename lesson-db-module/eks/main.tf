@@ -31,7 +31,7 @@ data "terraform_remote_state" "foundation" {
 }
 
 module "eks" {
-  source             = "./modules/eks"
+  source             = "../modules/eks"
   cluster_name       = "lesson-8-9"
   private_subnet_ids = data.terraform_remote_state.foundation.outputs.private_subnet_ids
   operator_cidr      = var.operator_cidr

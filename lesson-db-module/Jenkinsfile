@@ -2,7 +2,7 @@ pipeline {
     agent {
         kubernetes {
             defaultContainer 'git'
-            yamlFile 'lesson-8-9/jenkins-agent.yaml'
+            yamlFile 'lesson-db-module/jenkins-agent.yaml'
         }
     }
 
@@ -36,8 +36,8 @@ pipeline {
                     mkdir -p /kaniko/.docker
                     printf '{"credHelpers":{"%s":"ecr-login"}}\\n' "$registry" > /kaniko/.docker/config.json
                     /kaniko/executor \
-                      --context="dir://$WORKSPACE/lesson-8-9/app" \
-                      --dockerfile="$WORKSPACE/lesson-8-9/app/Dockerfile" \
+                      --context="dir://$WORKSPACE/lesson-db-module/app" \
+                      --dockerfile="$WORKSPACE/lesson-db-module/app/Dockerfile" \
                       --destination="$ECR_REPOSITORY_URL:$IMAGE_TAG" \
                       --push-ignore-immutable-tag-errors=true
                     '''
