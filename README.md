@@ -77,4 +77,19 @@ kubectl -n django port-forward svc/django 8000:80
 
 ## Видалення ресурсів
 
-Спочатку виконайте `terraform -chdir=platform destroy`, поки EKS доступний. Видаліть образи з ECR `final-devops`, потім виконайте `terraform destroy`. RDS у цій лабораторній конфігурації видаляється без фінального знімка. Після видалення обох стеків виконайте `terraform -chdir=bootstrap destroy -var=allow_state_bucket_deletion=true`, щоб видалити S3 разом із версіями state та таблицю DynamoDB. Видаліть тимчасовий deploy key у налаштуваннях GitOps-репозиторію.
+Почніть із застосунку Argo CD та Helm-релізів, поки EKS доступний. RDS у цій лабораторній конфігурації видаляється без фінального знімка.
+
+```bash
+kubectl -n argocd delete application django --ignore-not-found --timeout=4m
+terraform -chdir=platform destroy
+IMAGE_IDS=$(aws ecr list-images --repository-name final-devops --query imageIds --output json)
+if [ "$IMAGE_IDS" != '[]' ]; then
+  aws ecr batch-delete-image --repository-name final-devops --image-ids "$IMAGE_IDS"
+fi
+terraform destroy
+
+terraform -chdir=bootstrap apply -var=allow_state_bucket_deletion=true
+terraform -chdir=bootstrap destroy -var=allow_state_bucket_deletion=true
+```
+
+Останні дві команди дозволяють і виконують видалення версій state з S3 та таблиці DynamoDB. Видаліть тимчасовий deploy key у налаштуваннях GitOps-репозиторію.
