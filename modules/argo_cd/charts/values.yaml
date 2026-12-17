@@ -1,0 +1,5 @@
+repoURL: https://github.com/oleksii-shcherbak/goit-devops-final-gitops.git
+namespace: django
+databaseHost: ""
+databasePort: "5432"
+databaseName: appdb

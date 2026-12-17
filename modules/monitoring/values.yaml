@@ -1,0 +1,53 @@
+kubeControllerManager:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+grafana:
+  fullnameOverride: grafana
+  sidecar:
+    dashboards:
+      enabled: true
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: django
+          type: file
+          options:
+            path: /var/lib/grafana/dashboards/django
+  dashboards:
+    django:
+      requests:
+        json: |
+          {
+            "uid": "django-requests",
+            "title": "Django HTTP Requests",
+            "schemaVersion": 39,
+            "refresh": "15s",
+            "time": {"from": "now-15m", "to": "now"},
+            "panels": [{
+              "id": 1,
+              "title": "Requests per second by status",
+              "type": "timeseries",
+              "datasource": {"type": "prometheus", "uid": "prometheus"},
+              "targets": [{
+                "refId": "A",
+                "expr": "sum by (status) (rate(django_http_requests_total[2m]))",
+                "legendFormat": "{{status}}"
+              }],
+              "gridPos": {"x": 0, "y": 0, "w": 24, "h": 9}
+            }]
+          }
+
+prometheus:
+  prometheusSpec:
+    retention: 1d
+    resources:
+      requests:
+        cpu: 100m
+        memory: 384Mi

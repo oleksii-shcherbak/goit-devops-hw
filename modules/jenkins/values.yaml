@@ -1,0 +1,49 @@
+controller:
+  serviceType: ClusterIP
+  numExecutors: 0
+  additionalPlugins:
+    - job-dsl:3759.v91c1108cc4dd
+  resources:
+    requests:
+      cpu: 250m
+      memory: 768Mi
+    limits:
+      memory: 2Gi
+  additionalExistingSecrets:
+    - name: gitops-deploy-key
+      keyName: private-key
+  JCasC:
+    configScripts:
+      gitops-credentials: |
+        credentials:
+          system:
+            domainCredentials:
+              - credentials:
+                  - basicSSHUserPrivateKey:
+                      scope: GLOBAL
+                      id: gitops-write
+                      username: git
+                      privateKeySource:
+                        directEntry:
+                          privateKey: "$${gitops-deploy-key-private-key}"
+      lesson-job: |
+        jobs:
+          - script: |
+              pipelineJob('django-ci') {
+                definition {
+                  cpsScm {
+                    scm {
+                      git {
+                        remote { url('${source_repo_url}') }
+                        branch('*/final-project')
+                      }
+                    }
+                    scriptPath('Django/Jenkinsfile')
+                    lightweight(true)
+                  }
+                }
+              }
+
+persistence:
+  storageClass: "${storage_class}"
+  size: 8Gi

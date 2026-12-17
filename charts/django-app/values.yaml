@@ -1,0 +1,31 @@
+image:
+  repository: ""
+  tag: pending
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  port: 80
+
+config:
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+  POSTGRES_HOST: ""
+  POSTGRES_DB: appdb
+  POSTGRES_PORT: "5432"
+  POSTGRES_SSLMODE: require
+
+existingSecret: django-secrets
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70

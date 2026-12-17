@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Pod
+spec:
+  serviceAccountName: kaniko
+  containers:
+    - name: git
+      image: alpine/git:2.49.1
+      command: ["cat"]
+      tty: true
+      envFrom:
+        - configMapRef:
+            name: pipeline-settings
+    - name: kaniko
+      image: ghcr.io/osscontainertools/kaniko:v1.29.3-debug
+      command: ["/busybox/cat"]
+      tty: true
+      envFrom:
+        - configMapRef:
+            name: pipeline-settings
+      env:
+        - name: AWS_SDK_LOAD_CONFIG
+          value: "true"
+        - name: AWS_EC2_METADATA_DISABLED
+          value: "true"
+        - name: AWS_ECR_DISABLE_CACHE
+          value: "true"
+      resources:
+        requests:
+          cpu: 250m
+          memory: 256Mi
+        limits:
+          memory: 2Gi
