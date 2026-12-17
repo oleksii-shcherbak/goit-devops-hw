@@ -51,6 +51,7 @@ pipeline {
                     deleteDir()
                     sh '''#!/bin/sh
                     set -eu
+                    git config --global --add safe.directory "$PWD"
                     git clone --branch main --single-branch "$GITOPS_HTTPS_URL" .
                     values=charts/django-app/values.yaml
                     grep -q '^  repository: ' "$values"
