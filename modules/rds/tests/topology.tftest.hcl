@@ -37,6 +37,11 @@ run "standard_postgres" {
   }
 
   assert {
+    condition     = output.database_name == aws_db_instance.database[0].db_name
+    error_message = "The database name output must match the RDS instance."
+  }
+
+  assert {
     condition     = toset(aws_db_parameter_group.database.parameter[*].name) == toset(["max_connections", "log_statement", "work_mem"])
     error_message = "PostgreSQL must use PostgreSQL parameter names."
   }
@@ -86,6 +91,11 @@ run "aurora_postgres_writer" {
   assert {
     condition     = aws_rds_cluster.database[0].engine == "aurora-postgresql" && aws_rds_cluster.database[0].manage_master_user_password && aws_rds_cluster.database[0].storage_encrypted && !aws_rds_cluster_instance.writer[0].publicly_accessible
     error_message = "Aurora PostgreSQL must be private and encrypted, with an AWS-managed password."
+  }
+
+  assert {
+    condition     = output.database_name == aws_rds_cluster.database[0].database_name
+    error_message = "The database name output must match the Aurora cluster."
   }
 }
 
