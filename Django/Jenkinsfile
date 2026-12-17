@@ -63,10 +63,14 @@ pipeline {
                             commit -m "Deploy Django image $IMAGE_TAG"
                     fi
                     '''
-                    withCredentials([sshUserPrivateKey(credentialsId: 'gitops-write', keyFileVariable: 'GITOPS_KEY')]) {
+                }
+                withCredentials([sshUserPrivateKey(credentialsId: 'gitops-write', keyFileVariable: 'GITOPS_KEY')]) {
+                    dir('gitops-update') {
                         sh '''#!/bin/sh
                         set -eu
-                        export GIT_SSH_COMMAND="ssh -i \"$GITOPS_KEY\" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=\"$WORKSPACE/Django/github-known-hosts\""
+                        GIT_SSH_COMMAND=$(printf 'ssh -i "%s" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="%s"' \
+                            "$GITOPS_KEY" "$WORKSPACE/Django/github-known-hosts")
+                        export GIT_SSH_COMMAND
                         git push "$GITOPS_SSH_URL" HEAD:main
                         '''
                     }
